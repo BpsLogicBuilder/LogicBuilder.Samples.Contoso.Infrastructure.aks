@@ -198,30 +198,92 @@ metadata:
     azure.workload.identity/client-id: "CONTOSO_SPA_API_IDENTITY_CLIENTID"
 
 ---
-# 2. spa-api
+# spa-api blue deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: contoso-spa-api
+  name: contoso-spa-api-blue
   namespace: CONTOSO_APP_NAMESPACE
   labels:
     app: contoso-spa-api
+    slot: blue
 spec:
   replicas: 2
   selector:
     matchLabels:
       app: contoso-spa-api
+      slot: blue
   template:
     metadata:
       labels:
         app: contoso-spa-api
+        slot: blue
         azure.workload.identity/use: "true" 
     spec:
       automountServiceAccountToken: false
       serviceAccountName: CONTOSO_SPA_API_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-spa-api
-        image: ACR_NAME.azurecr.io/contosospaapi:IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosospaapi:BLUE_IMAGE_TAG
+        ports:
+        - containerPort: 8080
+        env:
+        - name: APPLICATION_CONFIGURATION_ENDPOINT
+          value: "APP_CONFIG_ENDPOINT"
+        - name: AllowedOrigins__0
+          value: "*"
+        envFrom:
+        - configMapRef:
+            name: app-config
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+            ephemeral-storage: "512Mi"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /weatherforecast
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /weatherforecast
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+
+---
+# spa-api green deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contoso-spa-api-green
+  namespace: CONTOSO_APP_NAMESPACE
+  labels:
+    app: contoso-spa-api
+    slot: green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contoso-spa-api
+      slot: green
+  template:
+    metadata:
+      labels:
+        app: contoso-spa-api
+        slot: green
+        azure.workload.identity/use: "true" 
+    spec:
+      automountServiceAccountToken: false
+      serviceAccountName: CONTOSO_SPA_API_SERVICEACCOUNT_NAME
+      containers:
+      - name: contoso-spa-api
+        image: ACR_NAME.azurecr.io/contosospaapi:GREEN_IMAGE_TAG
         ports:
         - containerPort: 8080
         env:
@@ -263,6 +325,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-spa-api
+    slot: blue
   ports:
   - port: 8080
     targetPort: 8080

@@ -179,6 +179,8 @@ jobs:
         -e "s|EXPECTED_CERTIFICATE_THUMBPRINT|${{ env.EXPECTED_CERTIFICATE_THUMBPRINT }}|g" \
         -e "s|FOUNDRY-PROJECT-ENDPOINT|${{ env.AZURE_AI_FOUNDRY_PROJECT_ENDPOINT }}|g" \
         -e "s|IMAGE_TAG|v1.0.0|g" \
+        -e "s|BLUE_IMAGE_TAG|v1.0.0|g" \
+        -e "s|GREEN_IMAGE_TAG|v1.0.0|g" \
         kubernetes/deployments.yaml | tee /dev/tty | kubectl apply -f - -n ${{ env.CONTOSO_APP_NAMESPACE }}
 
 
