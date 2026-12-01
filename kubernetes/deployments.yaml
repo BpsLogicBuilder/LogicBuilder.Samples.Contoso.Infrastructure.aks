@@ -224,7 +224,7 @@ spec:
       serviceAccountName: CONTOSO_SPA_API_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-spa-api
-        image: ACR_NAME.azurecr.io/contosospaapi:BLUE_IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosospaapi:BLUE_IMG_TAG
         ports:
         - containerPort: 8080
         env:
@@ -283,7 +283,7 @@ spec:
       serviceAccountName: CONTOSO_SPA_API_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-spa-api
-        image: ACR_NAME.azurecr.io/contosospaapi:GREEN_IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosospaapi:GREEN_IMG_TAG
         ports:
         - containerPort: 8080
         env:

@@ -298,6 +298,8 @@ jobs:
         -e "s|CONTOSO_ANGULAR_SERVICEACCOUNT_NAME|${{ env.CONTOSO_ANGULAR_SERVICEACCOUNT_NAME }}|g" \
         -e "s|CONTOSO_APP_NAMESPACE|${{ env.CONTOSO_APP_NAMESPACE }}|g" \
         -e "s|IMAGE_TAG|v1.0.0|g" \
+        -e "s|BLUE_IMG_TAG|v1.0.0|g" \
+        -e "s|GREEN_IMG_TAG|v1.0.0|g" \
         kubernetes/services.yaml | tee /dev/tty | kubectl apply -f - -n ${{ env.CONTOSO_APP_NAMESPACE }}
 
   trigger-cd-pipelines:
