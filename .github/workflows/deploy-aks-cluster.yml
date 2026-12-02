@@ -348,7 +348,14 @@ jobs:
           repositories: LogicBuilder.Samples.Contoso.Angular
 
       - name: Trigger App Deployment
-        run: gh workflow run cd-aks.yml -f deploy_target=promote -f promote_tag=v1.0.0 --repo "${{ format('{0}/LogicBuilder.Samples.Contoso.Angular', github.repository_owner) }}" --ref "master"
+        run: |
+          RUN_NUMBER=$(gh run list --repo "${{ github.repository_owner }}/LogicBuilder.Samples.Contoso.Angular" --workflow=cd-aks.yml --branch master --status success --limit 1 --json number --jq '.[0].number')
+          if [[ -z "$RUN_NUMBER" || "$RUN_NUMBER" == "null" ]]; then
+            echo "Error: Could not retrieve a valid run number." >&2
+            RUN_NUMBER="0"
+          fi
+
+          gh workflow run cd-aks.yml -f deploy_target=promote -f promote_tag="v1.0.$RUN_NUMBER" --repo "${{ format('{0}/LogicBuilder.Samples.Contoso.Angular', github.repository_owner) }}" --ref "master"
         env:
           GH_TOKEN: ${{ steps.repo-access-app-token.outputs.token }}
     
