@@ -40,22 +40,25 @@ metadata:
   namespace: CONTOSO_APP_NAMESPACE
   labels:
     app: contoso-angular
+    track: stable
 spec:
   replicas: 2
   selector:
     matchLabels:
       app: contoso-angular
+      track: stable
   template:
     metadata:
       labels:
         app: contoso-angular
+        track: stable
         azure.workload.identity/use: "true" 
     spec:
       automountServiceAccountToken: false
       serviceAccountName: CONTOSO_ANGULAR_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-angular
-        image: ACR_NAME.azurecr.io/contosoangular:IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosoangular:STABLE_IMG_TAG
         ports:
         - name: angular-http
           containerPort: 8080
@@ -101,6 +104,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-angular
+    track: stable
   ports:
   - port: 80
     targetPort: 8080

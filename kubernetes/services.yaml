@@ -39,6 +39,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-angular
+    track: stable
   ports:
   - port: 80
     targetPort: 8080

@@ -312,7 +312,6 @@ jobs:
       fail-fast: false 
       matrix:
         repo:
-          - "LogicBuilder.Samples.Contoso.Angular"
           - "LogicBuilder.Samples.Contoso.ChatHub"
           - "LogicBuilder.Samples.Contoso.KendoGrid.Services"
           - "LogicBuilder.Samples.Contoso.Services"
@@ -329,6 +328,18 @@ jobs:
 
       - name: Trigger App Deployment
         run: gh workflow run cd-aks.yml --repo "${{ format('{0}/{1}', github.repository_owner, matrix.repo) }}" --ref "master"
+        env:
+          GH_TOKEN: ${{ steps.repo-access-app-token.outputs.token }}
+
+      - name: Trigger App LogicBuilder.Samples.Contoso.Angular Deployment
+        run: |
+          RUN_NUMBER=$(gh run list --repo "${{ github.repository_owner }}/LogicBuilder.Samples.Contoso.Angular" --workflow=cd-aks.yml --branch master --status success --limit 1 --json number --jq '.[0].number')
+          if [[ -z "$RUN_NUMBER" || "$RUN_NUMBER" == "null" ]]; then
+            echo "Error: Could not retrieve a valid run number." >&2
+            RUN_NUMBER="0"
+          fi
+
+          gh workflow run cd-aks.yml -f deploy_target=promote -f promote_tag="v1.0.$RUN_NUMBER" --repo "${{ format('{0}/LogicBuilder.Samples.Contoso.Angular', github.repository_owner) }}" --ref "master"
         env:
           GH_TOKEN: ${{ steps.repo-access-app-token.outputs.token }}
     
