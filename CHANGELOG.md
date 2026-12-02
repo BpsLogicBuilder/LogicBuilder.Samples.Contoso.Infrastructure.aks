@@ -1,3 +1,4 @@
+* 2026-12-02 - AB#282: Canary deployment for Contoso.Angular.
 * 2026-12-01 - AB#280: Rename image tag place holders.
 * 2026-12-01 - AB#280: Blue/Green deployment for Contoso.Spa.Flow.
 * 2026-10-16 - AB#246: Compare deploy-manifests.yaml/deployments.yaml with deployments.yaml/services.yaml.
