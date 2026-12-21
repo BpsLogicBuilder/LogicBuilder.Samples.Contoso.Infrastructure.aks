@@ -64,6 +64,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-chat-hub
+    slot: blue
   ports:
   - port: 8080
     targetPort: 8080

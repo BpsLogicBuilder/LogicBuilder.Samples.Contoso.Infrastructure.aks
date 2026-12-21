@@ -120,30 +120,94 @@ metadata:
     azure.workload.identity/client-id: "CONTOSO_CHAT_HUB_IDENTITY_CLIENTID"
 
 ---
-# 2. chat-hub
+# 2. chat-hub blue deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: contoso-chat-hub
+  name: contoso-chat-hub-blue
   namespace: CONTOSO_APP_NAMESPACE
   labels:
     app: contoso-chat-hub
+    slot: blue
 spec:
   replicas: 2
   selector:
     matchLabels:
       app: contoso-chat-hub
+      slot: blue
   template:
     metadata:
       labels:
         app: contoso-chat-hub
+        slot: blue
         azure.workload.identity/use: "true" 
     spec:
       automountServiceAccountToken: false
       serviceAccountName: CONTOSO_CHAT_HUB_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-chat-hub
-        image: ACR_NAME.azurecr.io/contosochathub:IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosochathub:BLUE_IMG_TAG
+        ports:
+        - containerPort: 8080
+        env:
+        - name: APPLICATION_CONFIGURATION_ENDPOINT
+          value: "APP_CONFIG_ENDPOINT"
+        - name: AllowedOrigins__0
+          value: "*"
+        - name: AZURE_AI_FOUNDRY_PROJECT_ENDPOINT
+          value: "FOUNDRY-PROJECT-ENDPOINT"
+        envFrom:
+        - configMapRef:
+            name: app-config
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+            ephemeral-storage: "512Mi"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /weatherforecast
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /weatherforecast
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+
+---
+# 2. chat-hub green deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contoso-chat-hub-green
+  namespace: CONTOSO_APP_NAMESPACE
+  labels:
+    app: contoso-chat-hub
+    slot: green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contoso-chat-hub
+      slot: green
+  template:
+    metadata:
+      labels:
+        app: contoso-chat-hub
+        slot: green
+        azure.workload.identity/use: "true" 
+    spec:
+      automountServiceAccountToken: false
+      serviceAccountName: CONTOSO_CHAT_HUB_SERVICEACCOUNT_NAME
+      containers:
+      - name: contoso-chat-hub
+        image: ACR_NAME.azurecr.io/contosochathub:GREEN_IMG_TAG
         ports:
         - containerPort: 8080
         env:
@@ -187,6 +251,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-chat-hub
+    slot: blue
   ports:
   - port: 8080
     targetPort: 8080
