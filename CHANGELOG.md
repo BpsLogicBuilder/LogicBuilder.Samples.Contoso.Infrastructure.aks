@@ -1,3 +1,4 @@
+* 2026-12-22 - AB#294: Use "latest" instead of number for the initial deployment.
 * 2026-12-21 - AB#279: Blue/Green deployment for Contoso.ChatHub.
 * 2026-12-02 - AB#282: Include canary ingress in the initial deployment.
 * 2026-12-02 - AB#282: Fix Angular deployment error.
