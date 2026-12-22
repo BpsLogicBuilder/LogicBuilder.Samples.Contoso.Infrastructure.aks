@@ -297,9 +297,9 @@ jobs:
         -e "s|CONTOSO_SPA_API_SERVICEACCOUNT_NAME|${{ env.CONTOSO_SPA_API_SERVICEACCOUNT_NAME }}|g" \
         -e "s|CONTOSO_ANGULAR_SERVICEACCOUNT_NAME|${{ env.CONTOSO_ANGULAR_SERVICEACCOUNT_NAME }}|g" \
         -e "s|CONTOSO_APP_NAMESPACE|${{ env.CONTOSO_APP_NAMESPACE }}|g" \
-        -e "s|IMAGE_TAG|v1.0.0|g" \
-        -e "s|BLUE_IMG_TAG|v1.0.0|g" \
-        -e "s|GREEN_IMG_TAG|v1.0.0|g" \
+        -e "s|IMAGE_TAG|latest|g" \
+        -e "s|BLUE_IMG_TAG|latest|g" \
+        -e "s|GREEN_IMG_TAG|latest|g" \
         kubernetes/services.yaml | tee /dev/tty | kubectl apply -f - -n ${{ env.CONTOSO_APP_NAMESPACE }}
 
   trigger-cd-pipelines:
@@ -349,13 +349,7 @@ jobs:
 
       - name: Trigger App Deployment
         run: |
-          RUN_NUMBER=$(gh run list --repo "${{ github.repository_owner }}/LogicBuilder.Samples.Contoso.Angular" --workflow=cd-aks.yml --branch master --status success --limit 1 --json number --jq '.[0].number')
-          if [[ -z "$RUN_NUMBER" || "$RUN_NUMBER" == "null" ]]; then
-            echo "Error: Could not retrieve a valid run number." >&2
-            RUN_NUMBER="0"
-          fi
-
-          gh workflow run cd-aks.yml -f deploy_target=promote -f promote_tag="v1.0.$RUN_NUMBER" --repo "${{ format('{0}/LogicBuilder.Samples.Contoso.Angular', github.repository_owner) }}" --ref "master"
+          gh workflow run cd-aks.yml -f deploy_target=promote -f promote_tag="latest" --repo "${{ format('{0}/LogicBuilder.Samples.Contoso.Angular', github.repository_owner) }}" --ref "master"
         env:
           GH_TOKEN: ${{ steps.repo-access-app-token.outputs.token }}
     
