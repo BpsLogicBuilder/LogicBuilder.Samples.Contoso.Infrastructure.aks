@@ -313,7 +313,6 @@ jobs:
       matrix:
         repo:
           - "LogicBuilder.Samples.Contoso.ChatHub"
-          - "LogicBuilder.Samples.Contoso.KendoGrid.Services"
           - "LogicBuilder.Samples.Contoso.Services"
           - "LogicBuilder.Samples.Contoso.Spa.Flow"
     steps:
@@ -331,7 +330,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.repo-access-app-token.outputs.token }}
 
-  trigger-andgular-cd-pipeline:
+  trigger-initial-stable-cd-pipeline:
     name: Deploy Initial Stable Services for Canary
     runs-on: ubuntu-latest
     permissions:
