@@ -507,22 +507,25 @@ metadata:
   namespace: CONTOSO_APP_NAMESPACE
   labels:
     app: contoso-kendo-grid-api
+    track: stable
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: contoso-kendo-grid-api
+      track: stable
   template:
     metadata:
       labels:
         app: contoso-kendo-grid-api
+        track: stable
         azure.workload.identity/use: "true"
     spec:
       automountServiceAccountToken: false
       serviceAccountName: CONTOSO_KENDO_GRID_API_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-kendo-grid-api
-        image: ACR_NAME.azurecr.io/contosokendogridapi:IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosokendogridapi:STABLE_IMG_TAG
         ports:
         - containerPort: 8080
         env:
@@ -573,6 +576,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-kendo-grid-api
+    track: stable
   ports:
   - port: 8080
     targetPort: 8080
@@ -681,22 +685,25 @@ metadata:
   namespace: CONTOSO_APP_NAMESPACE
   labels:
     app: contoso-kendo-grid-bsl
+    track: stable
 spec:
   replicas: 2
   selector:
     matchLabels:
       app: contoso-kendo-grid-bsl
+      track: stable
   template:
     metadata:
       labels:
         app: contoso-kendo-grid-bsl
+        track: stable
         azure.workload.identity/use: "true" 
     spec:
       automountServiceAccountToken: false
       serviceAccountName: CONTOSO_KENDO_GRID_BSL_SERVICEACCOUNT_NAME
       containers:
       - name: contoso-kendo-grid-bsl
-        image: ACR_NAME.azurecr.io/contosokendogridbsl:IMAGE_TAG
+        image: ACR_NAME.azurecr.io/contosokendogridbsl:STABLE_IMG_TAG
         ports:
         - containerPort: 8080
         env:
@@ -743,6 +750,7 @@ spec:
   type: ClusterIP
   selector:
     app: contoso-kendo-grid-bsl
+    track: stable
   ports:
   - port: 8080
     targetPort: 8080
