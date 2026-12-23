@@ -1,3 +1,4 @@
+* 2026-12-23 - AB#283: Fix service name for canary ingress.
 * 2026-12-23 - AB#283: Fix initial services deployment list.
 * 2026-12-23 - AB#283: Canary deployment for Contoso.KendoGrid.Services.
 * 2026-12-22 - AB#294: Use "latest" instead of number for the initial deployment.

@@ -326,7 +326,7 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: contoso-kendo-grid-api
+            name: contoso-kendo-grid-api-canary
             port:
               number: 8080
 
